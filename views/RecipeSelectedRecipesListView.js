@@ -27,7 +27,7 @@ class RecipeSelectedRecipesListView {
             `;
         });
 
-        var recipeCard = `
+        var recipeCard = $(`
             <div id="${recipe.domid}" data-recipeid="${recipe.id}" class="recipe col-12 col-sm-6 col-md-4 col-lg-3 px-2 mb-3">
                 <div class="card">
                     <div class="card-header text-center">
@@ -47,7 +47,13 @@ class RecipeSelectedRecipesListView {
                     </div>
                 </div>
             </div>
-        `;
+        `);
+
+        if (recipe.master_book) {
+            $('<p class="card-text"><i class="fa fa-book" aria-hidden="true"></i> <span class="sr-only">Requires </span></p>')
+                .append(document.createTextNode(recipe.master_book))
+                .appendTo(recipeCard.find(".card-header"));
+        }
 
         this.container.append(recipeCard);
     }

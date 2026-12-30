@@ -56,6 +56,7 @@ class RecipeModel {
             icon : "https://v2.xivapi.com/api/asset?path=" + recipe.fields.ItemResult.fields.Icon.path + "&format=jpg",
             class_name : recipe.fields.CraftType.fields.Name || '',
             level : recipe.fields.RecipeLevelTable.fields.ClassJobLevel || '',
+            master_book : recipe.fields.SecretRecipeBook?.fields?.Name || '',
             collapsed : false,
             have : 0,
             quantity: recipe.Quantity || 1,
@@ -122,7 +123,7 @@ class RecipeModel {
             method: "GET",
             context: this,
             data: {
-                "fields" : "ItemResult,RecipeLevelTable,CraftType,AmountIngredient,AmountResult,Ingredient"
+                "fields" : "ItemResult,RecipeLevelTable,CraftType,AmountIngredient,AmountResult,Ingredient,SecretRecipeBook.Name"
             },
             success: function(data) {
                 var newRecipe = this.mapRecipe(data);
